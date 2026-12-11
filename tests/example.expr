@@ -1,9 +1,40 @@
-let x = 2, y = 3 -> {
-    let x = x + 1, y = (
-        let z = 3, x = 4 -> {
-            x + y + z
-        }
-    ) -> {
-        x + y
+schema users = make_schema("users", int id, string nome, float saldo);
+
+for (int i = 1; i <= 3; i = i + 1) {
+    string n = fake_name();
+    int id = fake_int(18, 60);
+    float s = fake_float(100.0, 5000.0);
+    emit(users, id, n, s);
+}
+
+-----
+
+Saída:
+
+sql
+CREATE TABLE users IF NOT EXISTS (
+    id INT,
+    nome VARCHAR(255),
+    saldo FLOAT
+);
+
+INSERT INTO users (id, nome, saldo) VALUES (28, 'Ana Silva', 3450.20);
+INSERT INTO users (id, nome, saldo) VALUES (41, 'Bruno Lima', 1200.00);
+
+-----
+
+json
+{
+  "users": [
+    {
+      "id": 28,
+      "nome": "Ana Silva",
+      "saldo": 3450.20
+    },
+    {
+      "id": 41,
+      "nome": "Bruno Lima",
+      "saldo": 1200.00
     }
+  ]
 }

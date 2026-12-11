@@ -1,12 +1,11 @@
-grammar Expr;
+grammar MockForge;
 
-prog        : statement* EOF ;
+program     : statement* EOF ;
 
 statement   : schemaDecl
             | varDecl
             | assignment
             | ifStmt
-            | whileStmt
             | forStmt
             | emitStmt
             ;
@@ -21,7 +20,6 @@ assignment  : ID '=' expr ';' ;
 
 // Estruturas de Controle
 ifStmt      : 'if' '(' expr ')' block ('else' block)? ;
-whileStmt   : 'while' '(' expr ')' block ;
 forStmt     : 'for' '(' forInit expr ';' forStep ')' block ;
 
 forInit     : TYPE ID '=' expr ';'   # ForInitDecl
@@ -31,24 +29,24 @@ forInit     : TYPE ID '=' expr ';'   # ForInitDecl
 forStep     : ID '=' expr ;
 
 // Comando Nativo de Saída baseado no Schema
-emitStmt    : 'emit' '(' ID (',' expr)* ')' ';' ;
+emitStmt    : 'emit' '(' ID (',' expr)+ ')' ';' ;
 
-block       : '{' statement* '}' ;
+block       : '{' statement+ '}' ;
 
 // Expressões
-expr        : '!' expr                                        # NotExpr
-            | '-' expr                                        # UnaryMinusExpr
-            | expr op=('*'|'/'|'%') expr                      # MulDivExpr
-            | expr op=('+'|'-') expr                          # AddSubExpr
-            | expr op=('=='|'!='|'<'|'>'|'<='|'>=') expr      # RelExpr
-            | expr op=('&&'|'||') expr                        # LogicExpr
-            | nativeFunc                                      # NativeCallExpr
-            | '(' expr ')'                                    # ParenExpr
-            | INT                                             # IntLiteral
-            | FLOAT                                           # FloatLiteral
-            | STRING                                          # StringLiteral
-            | BOOL                                            # BoolLiteral
-            | ID                                              # VarRef
+expr        : '!' expr                                                # NotExpr
+            | '-' expr                                                # UnaryMinusExpr
+            | LEFT=expr op=('*'|'/'|'%') RIGHT=expr                   # MulDivExpr
+            | LEFT=expr op=('+'|'-') RIGHT=expr                       # AddSubExpr
+            | LEFT=expr op=('=='|'!='|'<'|'>'|'<='|'>=') RIGHT=expr   # RelExpr
+            | LEFT=expr op=('&&'|'||') RIGHT=expr                     # LogicExpr
+            | nativeFunc                                              # NativeCallExpr
+            | '(' expr ')'                                            # ParenExpr
+            | INT                                                     # IntLiteral
+            | FLOAT                                                   # FloatLiteral
+            | STRING                                                  # StringLiteral
+            | BOOL                                                    # BoolLiteral
+            | ID                                                      # VarRef
             ;
 
 // Funções Nativas do Domínio
@@ -56,7 +54,7 @@ nativeFunc  : 'fake_name' '(' ')'                             # FakeName
             | 'fake_email' '(' ')'                            # FakeEmail
             | 'fake_bool' '(' ')'                             # FakeBool
             | 'fake_int' '(' expr ',' expr ')'                # FakeInt
-            | 'fake_float' '(' expr ',' expr ')'              # FakeFloat
+            | 'fake_float' '(' expr ',' expr ')'              #                                                 FakeFloat
             ;
 
 // Palavras reservadas e tipos
@@ -68,7 +66,6 @@ MAKE_SCHEMA : 'make_schema' ;
 EMIT        : 'emit' ;
 IF          : 'if' ;
 ELSE        : 'else' ;
-WHILE       : 'while' ;
 FOR         : 'for' ;
 
 FAKE_NAME   : 'fake_name' ;
