@@ -34,12 +34,9 @@ emitStmt    : 'emit' '(' ID (',' expr)+ ')' ';' ;
 block       : '{' statement+ '}' ;
 
 // Expressões
-expr        : '!' expr                                                # NotExpr
-            | '-' expr                                                # UnaryMinusExpr
-            | LEFT=expr op=('*'|'/'|'%') RIGHT=expr                   # MulDivExpr
+expr        : LEFT=expr op=('*'|'/'|'%') RIGHT=expr                   # MulDivExpr
             | LEFT=expr op=('+'|'-') RIGHT=expr                       # AddSubExpr
             | LEFT=expr op=('=='|'!='|'<'|'>'|'<='|'>=') RIGHT=expr   # RelExpr
-            | LEFT=expr op=('&&'|'||') RIGHT=expr                     # LogicExpr
             | nativeFunc                                              # NativeCallExpr
             | '(' expr ')'                                            # ParenExpr
             | INT                                                     # IntLiteral
@@ -54,7 +51,7 @@ nativeFunc  : 'fake_name' '(' ')'                             # FakeName
             | 'fake_email' '(' ')'                            # FakeEmail
             | 'fake_bool' '(' ')'                             # FakeBool
             | 'fake_int' '(' expr ',' expr ')'                # FakeInt
-            | 'fake_float' '(' expr ',' expr ')'              #                                                 FakeFloat
+            | 'fake_float' '(' expr ',' expr ')'              # FakeFloat
             ;
 
 // Palavras reservadas e tipos

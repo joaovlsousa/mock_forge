@@ -2,6 +2,8 @@ package com.uepb.compiler;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.CharStreams;
@@ -12,6 +14,11 @@ import org.antlr.v4.runtime.Token;
 
 import com.uepb.MockForgeLexer;
 import com.uepb.MockForgeParser;
+import com.uepb.compiler.back.InterpreterVisitor;
+import com.uepb.compiler.back.JsonExporter;
+import com.uepb.compiler.back.OutputExporter;
+import com.uepb.compiler.back.SqlExporter;
+import com.uepb.compiler.front.SemanticVisitor;
 import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
 
@@ -20,6 +27,15 @@ public class Antlr4BasicExample implements CompilerEngine {
     @Override
     public void execute(File input, File output, boolean verbose)
         throws IOException {
+        String outputFilePath = output.getPath();
+
+        if (!outputFilePath.endsWith(".json")
+            && !outputFilePath.endsWith(".sql")) {
+            throw new IllegalArgumentException(
+                "Arquivo de saída inválido. Tipos esperados: '.sql' ou '.json'"
+            );
+        }
+
         var charStream = CharStreams.fromPath(input.toPath());
         var lexer = new MockForgeLexer(charStream);
 
@@ -31,7 +47,7 @@ public class Antlr4BasicExample implements CompilerEngine {
                 int column, String message, RecognitionException error
             ) {
                 throw new IllegalArgumentException(
-                    "Erro de sintaxe [%d, %d]: %s"
+                    "Erro de léxico [%d, %d]: %s"
                         .formatted(line, column, message),
                     error
                 );
@@ -61,6 +77,20 @@ public class Antlr4BasicExample implements CompilerEngine {
             var guiTask = new GuiVizualizerTask(parser, tree);
             guiTask.run();
         }
+
+        SemanticVisitor semanticVisitor = new SemanticVisitor();
+        semanticVisitor.visit(tree);
+
+        OutputExporter exporter = outputFilePath.endsWith(".json")
+            ? new JsonExporter()
+            : new SqlExporter();
+
+        InterpreterVisitor interpreter = new InterpreterVisitor(exporter);
+        interpreter.visit(tree);
+
+        Path finalOutputPath = Path.of("output", output.getName());
+        Files.createDirectories(finalOutputPath.getParent());
+        Files.writeString(finalOutputPath, exporter.buildOutput());
     }
 
 }
