@@ -146,18 +146,18 @@ BLOCK_COMMENT : '/*' .*? '*/' -> skip ;
 
 Na raiz do repositório, utilize o Maven Wrapper para gerar as classes do ANTLR v4, empacotar o `compiler.jar` e executar a CLI informando o arquivo de entrada (`-i`) e o destino de saída (`-o`):
 
+##### Compilar o projeto
 ```bash
-# Compilar o projeto
 ./mvnw clean package
 ```
 
+##### Gerar saída em JSON
 ```bash
-# Gerar saída em JSON
 java -jar target/compiler.jar -v -i tests/valid_users.mf -o output.json
 ```
 
+##### Gerar saída em SQL (CREATE TABLE + INSERT INTO)
 ```bash
-# Gerar saída em SQL (CREATE TABLE + INSERT INTO)
 java -jar target/compiler.jar -v -i tests/valid_users.mf -o seed.sql
 ```
 
