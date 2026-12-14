@@ -1,0 +1,4 @@
+schema clientes = make_schema("clientes", int id, string nome);
+
+int @contador = 10; // Caractere '@' não pertence ao alfabeto da DSL
+emit(clientes, @contador, "Ana");

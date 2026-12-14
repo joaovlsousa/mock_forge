@@ -1,0 +1,7 @@
+schema produtos = make_schema("produtos", int codigo, string categoria, float preco);
+schema pedidos = make_schema("pedidos", int id_pedido, int quantidade, bool pago);
+
+for (int k = 1; k <= 3; k = k + 1) {
+    emit(produtos, k * 10, "Eletronicos", fake_float(50.0, 900.0));
+    emit(pedidos, k, fake_int(1, 5), fake_bool());
+}

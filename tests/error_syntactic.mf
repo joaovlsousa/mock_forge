@@ -1,0 +1,6 @@
+schema clientes = make_schema("clientes", int id, string nome);
+
+int x = 10 // Falta o ';' obrigatório ao final da declaração
+if (x > 5) {
+    emit(clientes, x, "Carlos");
+}

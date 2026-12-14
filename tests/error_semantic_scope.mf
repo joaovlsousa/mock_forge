@@ -1,0 +1,9 @@
+schema logs = make_schema("logs", int codigo);
+
+for (int i = 0; i < 3; i = i + 1) {
+    int temp = i * 2;
+    emit(logs, temp);
+}
+
+// 'temp' e 'i' pertencem apenas ao escopo local do 'for'
+emit(logs, temp);

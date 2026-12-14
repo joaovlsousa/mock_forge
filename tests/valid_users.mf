@@ -1,0 +1,21 @@
+// Definição do schema com os 4 tipos primitivos
+schema usuarios = make_schema("usuarios", int id, string nome, string email, float saldo, bool vip);
+
+int total = 5;
+float bonus = 250.0;
+
+for (int i = 1; i <= total; i = i + 1) {
+    string nome_gerado = fake_name();
+    string email_gerado = fake_email();
+    float saldo_inicial = fake_float(100.0, 2000.0);
+    bool eh_vip = fake_bool();
+
+    if (i % 2 == 0) {
+        eh_vip = true;
+        saldo_inicial = saldo_inicial + bonus;
+    } else {
+        eh_vip = false;
+    }
+
+    emit(usuarios, i, nome_gerado, email_gerado, saldo_inicial, eh_vip);
+}

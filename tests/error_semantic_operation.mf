@@ -1,0 +1,5 @@
+string texto = "Total: ";
+int valor = 100;
+
+// Soma inválida entre STRING e INT
+string resultado = texto + valor;

@@ -1,0 +1,4 @@
+schema usuarios = make_schema("usuarios", string nome, int idade, float salario);
+
+// O 2º argumento ('idade') espera INT, mas está recebendo STRING
+emit(usuarios, "Mariana", "vinte e cinco", 4500.0);
